@@ -36,6 +36,8 @@ final class AppLifecycleTests: XCTestCase {
     XCTAssertNotNil(controller.statusItem.button)
     XCTAssertNotNil(controller.statusItem.button?.image)
     XCTAssertEqual(controller.statusItem.button?.imagePosition, .imageOnly)
+    XCTAssertEqual(controller.statusItem.button?.image?.size, NSSize(width: 18, height: 18))
+    XCTAssertEqual(controller.statusItem.button?.image?.isTemplate, true)
   }
 }
 

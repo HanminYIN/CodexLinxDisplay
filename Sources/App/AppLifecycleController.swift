@@ -133,13 +133,8 @@ final class StatusItemController: NSObject {
   private func updateStatusItem() {
     guard let button = statusItem.button else { return }
 
-    let symbolName = model.displayMode == .customImage ? "photo" : "rectangle.portrait"
-    let image = NSImage(
-      systemSymbolName: symbolName,
-      accessibilityDescription: "Codex 屏显"
-    )
-    image?.isTemplate = true
-    button.image = image
+    button.image = StatusBarIcon.image
+    button.imageScaling = .scaleProportionallyDown
     button.toolTip = statusDescription
   }
 
@@ -152,6 +147,38 @@ final class StatusItemController: NSObject {
     }
     return "Codex 屏显"
   }
+}
+
+private enum StatusBarIcon {
+  static let image: NSImage = {
+    let size = NSSize(width: 18, height: 18)
+    let image = NSImage(size: size, flipped: false) { _ in
+      NSColor.black.setStroke()
+      NSColor.black.setFill()
+
+      let knob = NSBezierPath(
+        ovalIn: NSRect(x: 5.25, y: 9.75, width: 7.5, height: 7.5)
+      )
+      knob.lineWidth = 1.5
+      knob.stroke()
+
+      let screen = NSBezierPath(
+        roundedRect: NSRect(x: 5.65, y: 1, width: 6.7, height: 7.5),
+        xRadius: 1.4,
+        yRadius: 1.4
+      )
+      screen.lineWidth = 1.5
+      screen.stroke()
+
+      NSBezierPath(
+        ovalIn: NSRect(x: 10.65, y: 11.4, width: 1.3, height: 1.3)
+      ).fill()
+      return true
+    }
+    image.isTemplate = true
+    image.accessibilityDescription = "Codex 屏显"
+    return image
+  }()
 }
 
 @MainActor
