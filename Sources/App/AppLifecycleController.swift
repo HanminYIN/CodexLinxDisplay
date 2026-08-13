@@ -133,12 +133,14 @@ final class StatusItemController: NSObject {
   private func updateStatusItem() {
     guard let button = statusItem.button else { return }
 
-    let symbolName = model.displayMode == .customImage ? "photo" : "rectangle.portrait"
-    let image = NSImage(
-      systemSymbolName: symbolName,
-      accessibilityDescription: "Codex 屏显"
-    )
+    let image = NSImage(named: "MenuBarIcon")
+      ?? NSImage(
+        systemSymbolName: "rectangle.portrait",
+        accessibilityDescription: "Codex 屏显"
+      )
     image?.isTemplate = true
+    image?.size = NSSize(width: 18, height: 18)
+    image?.accessibilityDescription = "Codex 屏显"
     button.image = image
     button.toolTip = statusDescription
   }
